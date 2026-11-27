@@ -290,7 +290,7 @@ uv sync
 uv run pytest
 ```
 
-Los tests no usan la red ni credenciales: las fixtures de `tests/conftest.py` hacen fallar cualquier solicitud real y descartan las credenciales del entorno, del archivo `.env` y del gestor de credenciales del sistema.
+Los tests no usan la red ni credenciales: las fixtures de `tests/conftest.py` hacen fallar cualquier solicitud real de httpx e impiden que `Settings` lea credenciales del entorno, del archivo `.env` o del gestor de credenciales del sistema.
 
 - Las páginas HTML de ejemplo van en `tests/fixtures/`, anonimizadas según [`tests/fixtures/README.md`](tests/fixtures/README.md).
 - Las respuestas HTTP se simulan con la fixture `transporte_falso` (`httpx.MockTransport`).
