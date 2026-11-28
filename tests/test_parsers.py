@@ -3,6 +3,7 @@
 Los valores esperados están leídos del HTML de cada fixture, no de la salida del parser.
 """
 
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 
 import pytest
@@ -158,3 +159,35 @@ def test_parse_enviados(leer_fixture):
     enviados = parsers.parse_enviados(leer_fixture("miel/enviados.html"))
 
     assert enviados == [("99500001", "Título de ejemplo")]
+
+
+def test_parse_destinatarios(leer_fixture):
+    destinatarios = parsers.parse_destinatarios(leer_fixture("miel/destinatarios.html"))
+
+    assert Counter(d.tipo for d in destinatarios) == {"tutores": 1, "tutor": 1, "alumno": 4}
+    d = destinatarios[4]
+    assert (d.id, d.nombre, d.tipo) == ("990132", "ÑANDÚ DE EJEMPLO, ALUMNA TRES", "alumno")
+
+
+def test_parse_grupos(leer_fixture):
+    [grupo] = parsers.parse_grupos(leer_fixture("miel/grupos.html"))
+
+    assert (grupo.id, grupo.nombre) == ("990101", "Grupo 01 - Proyecto Ejemplo")
+    assert grupo.integrantes == [
+        "PRUEBA MUESTRA, ALUMNO UNO",
+        "ÑANDÚ FICTICIO, ALUMNA DOS",
+        "EJEMPLO, ÁLVARO TRES",
+    ]
+
+
+def test_parse_asistencia(leer_fixture):
+    asistencias, notas = parsers.parse_asistencia(leer_fixture("miel/asistencia.html"))
+
+    assert (len(asistencias), len(notas)) == (3, 3)
+    clase = asistencias[1]
+    assert (clase.fecha, clase.estado) == (date(2024, 9, 19), "Ausente")
+    nota = notas[0]
+    assert (nota.titulo, nota.resultado) == (
+        "2024-2C-Autoevaluación de ejemplo 1",
+        "DESAPROBADO Correctas: 7 / 20 Porcentaje: 35%",
+    )
