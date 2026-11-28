@@ -17,6 +17,8 @@ _MAIL = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
 _DNI = re.compile(r"(?<![\d/=_-])(?<!\d\.)\d{1,2}\.?\d{3}\.?\d{3}(?!\.?\d)")
 # Excepción a lo anterior: en las descargas, MIeL pone "\_<número>" dentro de la URL.
 _DNI_EN_DESCARGA = re.compile(r"(?:%5C|\\)_(\d{7,8})(?!\d)", re.IGNORECASE)
+# Y los avatares subidos por personas pueden tener el DNI como nombre de archivo.
+_RUTA_AVATAR = re.compile(r"avatares/([^\"'?\s)]+)", re.IGNORECASE)
 _FORMULARIO = re.compile(r"__VIEWSTATE|__EVENTVALIDATION|csrf", re.IGNORECASE)
 # Cadenas largas que mezclan letras y números: sesiones, hashes, imágenes en base64.
 _TOKEN = re.compile(r"\b(?=[a-z]*\d)(?=\d*[a-z])[a-z0-9]{26,}\b", re.IGNORECASE)
@@ -26,6 +28,8 @@ def buscar_datos_sensibles(texto: str) -> list[str]:
     """Devuelve las coincidencias sospechosas; una lista vacía significa limpio."""
     mails = [m[0] for m in _MAIL.finditer(texto) if m[1].lower() != "example.com"]
     numeros = _DNI.findall(texto) + _DNI_EN_DESCARGA.findall(texto)
+    for ruta in _RUTA_AVATAR.findall(texto):
+        numeros += re.findall(r"(?<!\d)\d{7,8}(?!\d)", ruta)
     dnis = [d for d in numeros if not d.startswith("99")]
     return mails + dnis + _FORMULARIO.findall(texto) + _TOKEN.findall(texto)
 
@@ -61,6 +65,12 @@ def test_detecta_dni_en_url_de_descarga():
     assert buscar_datos_sensibles('<a href="/x/a/2634%5C_12345678%5C_out%5C_tp.pdf/t/P">')
     assert buscar_datos_sensibles(r"/x/a/2634\_12345678\_out\_tp.pdf")
     assert buscar_datos_sensibles('<a href="/x/a/2634%5C_99123456%5C_out%5C_tp.pdf">') == []
+
+
+def test_detecta_dni_en_nombre_de_avatar():
+    assert buscar_datos_sensibles('url("https://x/data2/avatares/12345678.jpg?0")')
+    assert buscar_datos_sensibles('<img src="/data2/avatares/thumbs/avatar_1234567.png">')
+    assert buscar_datos_sensibles('<img src="/data2/avatares/99123456.jpg?0">') == []
 
 
 def test_detecta_tokens_de_formulario():
