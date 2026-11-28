@@ -15,6 +15,8 @@ FIXTURES = sorted(r for r in CARPETA_FIXTURES.rglob("*") if r.suffix in (".html"
 _MAIL = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
 # 7 u 8 dígitos aislados, con o sin puntos. Detrás de / = - _ es un ID de URL, no un DNI.
 _DNI = re.compile(r"(?<![\d/=_-])(?<!\d\.)\d{1,2}\.?\d{3}\.?\d{3}(?!\.?\d)")
+# Excepción a lo anterior: en las descargas, MIeL pone "\_<número>" dentro de la URL.
+_DNI_EN_DESCARGA = re.compile(r"(?:%5C|\\)_(\d{7,8})(?!\d)", re.IGNORECASE)
 _FORMULARIO = re.compile(r"__VIEWSTATE|__EVENTVALIDATION|csrf", re.IGNORECASE)
 # Cadenas largas que mezclan letras y números: sesiones, hashes, imágenes en base64.
 _TOKEN = re.compile(r"\b(?=[a-z]*\d)(?=\d*[a-z])[a-z0-9]{26,}\b", re.IGNORECASE)
@@ -23,7 +25,8 @@ _TOKEN = re.compile(r"\b(?=[a-z]*\d)(?=\d*[a-z])[a-z0-9]{26,}\b", re.IGNORECASE)
 def buscar_datos_sensibles(texto: str) -> list[str]:
     """Devuelve las coincidencias sospechosas; una lista vacía significa limpio."""
     mails = [m[0] for m in _MAIL.finditer(texto) if m[1].lower() != "example.com"]
-    dnis = [d for d in _DNI.findall(texto) if not d.startswith("99")]
+    numeros = _DNI.findall(texto) + _DNI_EN_DESCARGA.findall(texto)
+    dnis = [d for d in numeros if not d.startswith("99")]
     return mails + dnis + _FORMULARIO.findall(texto) + _TOKEN.findall(texto)
 
 
@@ -51,6 +54,13 @@ def test_acepta_dni_ficticio():
 
 def test_acepta_ids_dentro_de_urls():
     assert buscar_datos_sensibles('<a href="/contenido/archivos/comision/12345678">') == []
+
+
+def test_detecta_dni_en_url_de_descarga():
+    # MIeL antepone códigos al nombre del archivo, separados por barra invertida y "_".
+    assert buscar_datos_sensibles('<a href="/x/a/2634%5C_12345678%5C_out%5C_tp.pdf/t/P">')
+    assert buscar_datos_sensibles(r"/x/a/2634\_12345678\_out\_tp.pdf")
+    assert buscar_datos_sensibles('<a href="/x/a/2634%5C_99123456%5C_out%5C_tp.pdf">') == []
 
 
 def test_detecta_tokens_de_formulario():
