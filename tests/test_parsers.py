@@ -3,9 +3,15 @@
 Los valores esperados están leídos del HTML de cada fixture, no de la salida del parser.
 """
 
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
+
+import pytest
 
 from unlam_mcp import parsers
+
+ARGENTINA = timezone(timedelta(hours=-3))
+SIN_RESPUESTAS = "docs/issues/004-parse-mensajes-omite-respuestas.md"
+ICONOS_EN_TEXTOS = "docs/issues/005-nombres-de-iconos-en-textos.md"
 
 
 def test_parse_materias(leer_fixture):
@@ -82,3 +88,73 @@ def test_parse_evaluaciones(leer_fixture):
     e = evaluaciones[0]
     assert (e.id, e.titulo, e.tipo, e.estado) == (
         "99001", "2026-2C-Rec 2doParcial", "PDC", "Cerrado")  # fmt: skip
+
+
+def test_parse_temas(leer_fixture):
+    temas = parsers.parse_temas(leer_fixture("miel/temas.html"))
+
+    assert len(temas) == 5
+    t = temas[0]
+    assert (t.id, t.titulo, t.mensajes, t.sin_leer, t.estado) == (
+        "990101", "Título de ejemplo número uno del foro", 194, 0, "vencido")  # fmt: skip
+
+
+@pytest.mark.xfail(reason=ICONOS_EN_TEXTOS, strict=True)
+def test_parse_temas_descripcion_sin_nombre_de_icono(leer_fixture):
+    tema = parsers.parse_temas(leer_fixture("miel/temas.html"))[1]
+
+    assert tema.descripcion == "Tema público - Descripción de ejemplo del segundo tema."
+
+
+def test_parse_mensajes(leer_fixture):
+    mensajes = parsers.parse_mensajes(leer_fixture("miel/mensajes.html"))
+
+    iniciales = [m for m in mensajes if m.responde_a is None]
+    assert len(iniciales) == 3  # los que abren cada hilo
+    m = iniciales[0]
+    assert (m.id, m.autor, m.rol) == ("9900001", "Alumno Uno", "Alumno/a (com 11)")
+    assert m.enviado == datetime(2024, 7, 1, 9, 15, tzinfo=ARGENTINA)
+    assert m.texto.startswith("pruebas automáticas.")
+
+
+@pytest.mark.xfail(reason=SIN_RESPUESTAS, strict=True)
+def test_parse_mensajes_incluye_respuestas(leer_fixture):
+    mensajes = parsers.parse_mensajes(leer_fixture("miel/mensajes.html"))
+
+    assert len(mensajes) == 7  # 3 mensajes iniciales y 4 respuestas
+    respuesta = next(m for m in mensajes if m.id == "9900002")
+    assert (respuesta.responde_a, respuesta.autor) == ("9900001", "Alumno Dos")
+
+
+def test_parse_bandeja(leer_fixture):
+    mensajes, hay_mas = parsers.parse_bandeja(leer_fixture("miel/bandeja.html"))
+
+    assert len(mensajes) == 25
+    assert hay_mas is True
+    primero, segundo = mensajes[0], mensajes[1]
+    assert (primero.id, primero.fecha, primero.remitente, primero.asunto) == (
+        "99100025", date(2024, 5, 1), "Docente Uno", "Devolución")  # fmt: skip
+    assert (primero.leido, primero.tiene_adjunto) == (True, True)
+    assert (segundo.id, segundo.remitente, segundo.asunto, segundo.tiene_adjunto) == (
+        "99100024", "Alumno Uno", "RE: ej", False)  # fmt: skip
+
+
+def test_parse_mensaje(leer_fixture):
+    m = parsers.parse_mensaje(leer_fixture("miel/mensaje.html"), "990501")
+
+    assert (m.id, m.asunto, m.de) == ("990501", "Información / ejemplo", "DOCENTE, UNO")
+    assert m.enviado == datetime(2025, 9, 23, 14, 7, 41, tzinfo=ARGENTINA)
+    assert [a.nombre for a in m.adjuntos] == ["Archivo_Ejemplo.png"]
+
+
+@pytest.mark.xfail(reason=ICONOS_EN_TEXTOS, strict=True)
+def test_parse_mensaje_para_sin_nombre_de_icono(leer_fixture):
+    m = parsers.parse_mensaje(leer_fixture("miel/mensaje.html"), "990501")
+
+    assert m.para == "3 personas"
+
+
+def test_parse_enviados(leer_fixture):
+    enviados = parsers.parse_enviados(leer_fixture("miel/enviados.html"))
+
+    assert enviados == [("99500001", "Título de ejemplo")]
