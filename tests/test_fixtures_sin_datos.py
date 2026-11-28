@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+from unlam_mcp import parsers
+
 CARPETA_FIXTURES = Path(__file__).parent / "fixtures"
 FIXTURES = sorted(r for r in CARPETA_FIXTURES.rglob("*") if r.suffix in (".html", ".json"))
 
@@ -37,6 +39,12 @@ def buscar_datos_sensibles(texto: str) -> list[str]:
 @pytest.mark.parametrize("ruta", FIXTURES, ids=lambda r: r.name)
 def test_fixture_sin_datos_personales(ruta):
     assert buscar_datos_sensibles(ruta.read_text(encoding="utf-8")) == []
+
+
+def test_hay_un_fixture_por_parser():
+    nombres = {f.stem for f in (CARPETA_FIXTURES / "miel").glob("*.html")}
+    esperados = {n.removeprefix("parse_") for n in dir(parsers) if n.startswith("parse_")}
+    assert esperados <= nombres
 
 
 def test_detecta_mail_real():
