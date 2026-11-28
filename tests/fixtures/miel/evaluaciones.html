@@ -1,0 +1,80 @@
+<html lang="es">
+<body>
+<main class="w3-main w3-container">
+
+
+    <h1>Evaluaciones</h1>
+
+
+            <table class="w3-table w3-bordered w3-hoverable tabla-mensajes">
+                <thead>
+                <tr>
+                    <th style="width: 130px;">Tipo</th>
+                    <th>T&iacute;tulo</th>
+                    <th style="width: 130px;" class="w3-center w3-hide-small">Habilitado </th>
+                    <th style="width: 40px;"></th>
+                    <th style="width: 110px;" class="w3-hide-small">Estado</th>
+                    <th style="width: 100px;">Opciones</th>
+                </tr>
+                </thead>
+
+                <tr>
+                    <td>PDC</td>
+                    <td>2026-2C-Rec 2doParcial </td>
+                    <td class="w3-center w3-hide-small"><div class="w3-circle w3-light-grey-d1 tippy" style="width: 17px; height: 17px; margin: 0 auto;" data-tippy-content="No habilitado para rendir"></div>  </td>
+                    <td><i class="material-icons icono-td" title="Cerrado" aria-hidden="true">lock</i></td>
+                    <td class="w3-hide-small">Cerrado</td>
+                    <td>
+                        <a href="javascript:void(0);" class="botonIngresar link"
+                           data-id="99001"
+                           data-tc="1"
+                           data-tipo="1">[Ingresar]</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>PDC</td>
+                    <td>2026-2C-Rec1erParcial </td>
+                    <td class="w3-center w3-hide-small"><div class="w3-circle w3-green tippy" style="width: 17px; height: 17px; margin: 0 auto;" data-tippy-content="Habilitado para rendir"></div>  </td>
+                    <td><i class="material-icons icono-td" title="Cerrado" aria-hidden="true">lock</i></td>
+                    <td class="w3-hide-small">Cerrado</td>
+                    <td>
+                        <a href="javascript:void(0);" class="botonIngresar link"
+                           data-id="99002"
+                           data-tc="1"
+                           data-tipo="1">[Ingresar]</a>
+                    </td>
+                </tr>
+            </table>
+    <div id="popupClave" class="w3-modal-content small-popup w3-card-4 w3-clear mfp-hide">
+        <header class="w3-container w3-light-grey">
+            <h5>Evaluaci&oacute;n protegida con contrase&ntilde;a</h5>
+        </header>
+
+        <p class="w3-container">
+            <label for="claveVisible">Contrase&ntilde;a:</label>
+            <input type="password" id="claveVisible" name="claveVisible" maxlength="30" class="w3-input w3-border"/>
+        </p>
+        <p class="w3-container w3-right">
+            <a href="javascript:void(0);" id="botonEnviar" class="w3-btn w3-dark-gray">Ingresar</a>
+            <a href="javascript:$.magnificPopup.close();" class="w3-btn w3-light-gray">Cerrar</a>
+        </p>
+
+        <form id="formIngreso" name="formIngreso" method="post"
+              action="https://miel.unlam.edu.ar/evaluacion/event/ingresar/comision/990001">
+            <input type="hidden" id="idEvaluacion" name="idEvaluacion"/>
+            <input type="hidden" id="clave" name="clave"/>
+        </form>
+    </div>
+
+
+<footer class="w3-section w3-padding-16 w3-center">
+    <hr />
+    <span class="w3-opacity">&copy; 2025 UNLaM. Todos los derechos reservados. MIeL Materias Interactivas en L&iacute;nea &reg;</span>
+    <br />
+    <a class="link" target="_blank" href="https://miel.unlam.edu.ar/principal/legal/">Aviso legal</a>
+</footer>
+</main>
+
+</body>
+</html>
