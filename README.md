@@ -286,11 +286,11 @@ Ante un fallo en una herramienta existente, la causa más probable es un cambio 
 Para instalar las dependencias y ejecutar los tests:
 
 ```bash
-uv sync
-uv run pytest
+uv sync --frozen
+uv run --frozen pytest
 ```
 
-Los tests no usan la red ni credenciales: las fixtures de `tests/conftest.py` hacen fallar cualquier solicitud real de httpx e impiden que `Settings` lea credenciales del entorno, del archivo `.env` o del gestor de credenciales del sistema.
+Los tests no usan la red ni credenciales: las fixtures de `tests/conftest.py` hacen fallar cualquier solicitud real de httpx, impiden que `Settings` lea credenciales del entorno o del archivo `.env`, reemplazan el gestor de credenciales del sistema por uno en memoria y redirigen la carpeta personal (`HOME`) y la de descargas a un directorio temporal.
 
 - Las páginas HTML de ejemplo van en `tests/fixtures/`, anonimizadas según [`tests/fixtures/README.md`](tests/fixtures/README.md).
 - Las respuestas HTTP se simulan con la fixture `transporte_falso` (`httpx.MockTransport`).
