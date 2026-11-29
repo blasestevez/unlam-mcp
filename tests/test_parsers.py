@@ -11,8 +11,8 @@ import pytest
 from unlam_mcp import parsers
 
 ARGENTINA = timezone(timedelta(hours=-3))
-SIN_RESPUESTAS = "docs/issues/004-parse-mensajes-omite-respuestas.md"
-ICONOS_EN_TEXTOS = "docs/issues/005-nombres-de-iconos-en-textos.md"
+SIN_RESPUESTAS = "https://github.com/blasestevez/unlam-mcp/issues/4"
+ICONOS_EN_TEXTOS = "https://github.com/blasestevez/unlam-mcp/issues/5"
 
 
 def test_parse_materias(leer_fixture):

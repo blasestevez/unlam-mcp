@@ -112,7 +112,7 @@ def transporte_falso():
 
     La clave es `"METODO /ruta"` (solo ese método) o `"/ruta"` (cualquier método).
     La query string se ignora: `/archivo?id=5` se busca como `/archivo`.
-    Intraconsulta todavía no se puede simular: ver el borrador de issue sobre `IntraClient`.
+    Intraconsulta todavía no se puede simular: ver https://github.com/blasestevez/unlam-mcp/issues/3.
     Un texto se responde como `text/html`, igual que MIeL (el cliente decide por ese header).
     Un request a otro host que `host` falla, igual que una ruta o método no simulados.
     """
