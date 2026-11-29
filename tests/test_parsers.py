@@ -113,7 +113,7 @@ def test_parse_mensajes(leer_fixture):
     iniciales = [m for m in mensajes if m.responde_a is None]
     assert len(iniciales) == 3  # los que abren cada hilo
     m = iniciales[0]
-    assert (m.id, m.autor, m.rol) == ("9900001", "Alumno Uno", "Alumno/a (com 11)")
+    assert (m.id, m.autor, m.rol) == ("99000001", "Alumno Uno", "Alumno/a (com 11)")
     assert m.enviado == datetime(2024, 7, 1, 9, 15, tzinfo=ARGENTINA)
     assert m.texto.startswith("pruebas automáticas.")
 
@@ -123,8 +123,8 @@ def test_parse_mensajes_incluye_respuestas(leer_fixture):
     mensajes = parsers.parse_mensajes(leer_fixture("miel/mensajes.html"))
 
     assert len(mensajes) == 7  # 3 mensajes iniciales y 4 respuestas
-    respuesta = next(m for m in mensajes if m.id == "9900002")
-    assert (respuesta.responde_a, respuesta.autor) == ("9900001", "Alumno Dos")
+    respuesta = next(m for m in mensajes if m.id == "99000002")
+    assert (respuesta.responde_a, respuesta.autor) == ("99000001", "Alumno Dos")
 
 
 def test_parse_bandeja(leer_fixture):

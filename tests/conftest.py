@@ -134,6 +134,7 @@ def transporte_falso():
                     200, text=respuesta, headers={"content-type": "text/html; charset=utf-8"}
                 )
             # Copia nueva por request: httpx le pisa `.request` al objeto que devolvemos.
+            # Solo sirve con respuestas ya leídas (`content=bytes`, no un iterador).
             return httpx.Response(
                 respuesta.status_code, headers=respuesta.headers, content=respuesta.content
             )
