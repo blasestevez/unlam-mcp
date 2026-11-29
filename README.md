@@ -281,6 +281,20 @@ El docstring de la herramienta es la descripción que recibe el modelo: debe ind
 
 Ante un fallo en una herramienta existente, la causa más probable es un cambio en el HTML de MIeL; la corrección corresponde a `parsers.py`.
 
+### Tests
+
+Para instalar las dependencias y ejecutar los tests:
+
+```bash
+uv sync --frozen
+uv run --frozen pytest
+```
+
+Los tests no usan la red ni credenciales: las fixtures de `tests/conftest.py` hacen fallar cualquier solicitud real de httpx, impiden que `Settings` lea credenciales del entorno o del archivo `.env`, reemplazan el gestor de credenciales del sistema por uno en memoria y redirigen la carpeta personal (`HOME`) y la de descargas a un directorio temporal.
+
+- Las páginas HTML de ejemplo van en `tests/fixtures/`, anonimizadas según [`tests/fixtures/README.md`](tests/fixtures/README.md).
+- Las respuestas HTTP se simulan con la fixture `transporte_falso` (`httpx.MockTransport`).
+
 ## Créditos
 
 Basado en [TBalles/miel-mcp](https://github.com/TBalles/miel-mcp) y [nialvape/utn-mcp](https://github.com/nialvape/utn-mcp).

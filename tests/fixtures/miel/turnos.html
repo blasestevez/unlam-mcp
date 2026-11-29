@@ -1,0 +1,106 @@
+<html lang="es">
+<body>
+<main class="w3-main w3-container">
+
+    <h1>Reserva de turnos</h1>
+
+    <p>Seleccione un evento para ver los horarios disponibles, y luego haga click en el bot&oacute;n <strong>Reservar</strong>
+                para solicitar turno en el horario deseado.</p><div class="w3-accordion">
+                <div class="desplegarRango w3-btn-block w3-light-grey w3-left-align w3-margin-bottom">
+                    <i class="material-icons w3-text-gray" aria-hidden="true">arrow_right</i>
+                    <span style="line-height: 1.8;">00 35 - Turnos de Recuperatorios (Parciales y Trabajos Practicos)</span>
+                </div>
+            <div class="w3-accordion-content w3-container w3-margin-bottom mobile-padding-0">
+                    <table class="w3-table w3-bordered w3-hoverable">
+                        <thead>
+                        <tr>
+                            <th style="width: 90px;">Fecha</th>
+                            <th style="width: 80px;">D&iacute;a</th>
+                            <th style="width: 120px;">Horario</th>
+                            <th style="width: 100px;">Modalidad</th>
+                            <th>Lugar</th>
+                            <th style="width: 90px;">Vacantes</th>
+                            <th style="width: 160px;">Opciones</th>
+                        </tr>
+                        </thead>
+
+                        <tr>
+                            <td>20/11/2026</td>
+                            <td>Viernes</td>
+                            <td>1800-1840</td>
+                            <td>Presencial</td>
+                            <td>Turno A - Laboratorio 267</td>
+                            <td><span class="w3-tag w3-green">6</span></td>
+                            <td><a href="javascript:void(0)" class="w3-btn w3-padding-4 w3-blue w3-disabled">
+                                             <i class="material-icons w3-large" aria-hidden="true">check</i> Reservar</a></td>
+                        </tr>
+
+                        <tr>
+                            <td>20/11/2026</td>
+                            <td>Viernes</td>
+                            <td>1840-1920</td>
+                            <td>Presencial</td>
+                            <td>Turno B - Laboratorio 267</td>
+                            <td><span class="w3-tag w3-green">9</span></td>
+                            <td><a href="javascript:void(0)" class="w3-btn w3-padding-4 w3-blue w3-disabled">
+                                             <i class="material-icons w3-large" aria-hidden="true">check</i> Reservar</a></td>
+                        </tr>
+                    </table></div></div>
+
+        <div id="popupReservar" class="w3-modal-content small-popup w3-card-4 w3-clear mfp-hide">
+            <header class="w3-container w3-light-grey"><h5>Confirmaci&oacute;n de reserva</h5></header>
+            <div class="w3-container w3-margin-top">
+                <form id="formReservar" name="formReservar" method="post"
+                      action="https://miel.unlam.edu.ar/turnos/event/reservarTurno/comision/990001">
+
+                    <input type="hidden" id="idFranjaReservar" name="idFranjaReservar" value="" />
+                    <input type="hidden" id="idRangoReservar" name="idRangoReservar" value="" />
+                    <div>
+                        <div id="mensajeExclusivo">
+                            <p><strong>Importante:</strong> Usted ya tiene un turno reservado en otro horario.
+                            Si usted ya tiene el presente en dicho turno, esta operaci&oacute;n borrar&aacute; su presente.</p>
+                            <p>&iquest;Desea cancelar su turno anterior y reservar para el d&iacute;a <strong class="fechaReserva"></strong>?</p>
+                        </div>
+                        <div id="mensajeNoExclusivo">
+                            &iquest;Confirma que desea reservar turno para el d&iacute;a <strong class="fechaReserva"></strong>?
+                        </div>
+                                                    <p>
+                                Al aceptar, usted se compromete a asistir al encuentro.<br />
+                                Si por alg&uacute;n motivo no puede asistir, por favor cancele la reserva para que otra persona pueda tomar su lugar.
+                            </p>
+                                                <p>Muchas gracias.</p>
+                    </div>
+                </form>
+            </div>
+            <p class="w3-container w3-right">
+                <a href="javascript:void(0);" id="btnAceptarReserva" class="w3-btn w3-dark-grey">Aceptar</a>
+                <a href="javascript:$.magnificPopup.close();" class="w3-btn w3-light-gray">Cancelar</a>
+            </p>
+        </div>
+
+    <div id="popupCancelar" class="w3-modal-content small-popup w3-card-4 w3-clear mfp-hide">
+        <header class="w3-container w3-light-grey"><h5>Confirmaci&oacute;n de cancelaci&oacute;n de reserva</h5></header>
+        <div class="w3-container w3-margin-top">
+            <form id="formCancelar" name="formCancelar" method="post"
+                  action="https://miel.unlam.edu.ar/turnos/event/cancelarTurno/comision/990001">
+
+                <input type="hidden" id="idFranjaCancelar" name="idFranjaCancelar" value="" />
+                <input type="hidden" id="idRangoCancelar" name="idRangoCancelar" value="" />
+                <div>&iquest;Confirma que desea cancelar su turno del d&iacute;a <strong class="fechaReserva"></strong>?</div>
+            </form>
+        </div>
+        <p class="w3-container w3-right">
+            <a href="javascript:$('#formCancelar').submit();" class="w3-btn w3-dark-grey">Aceptar</a>
+            <a href="javascript:$.magnificPopup.close();" class="w3-btn w3-light-gray">Salir</a>
+        </p>
+    </div>
+
+<footer class="w3-section w3-padding-16 w3-center">
+    <hr />
+    <span class="w3-opacity">&copy; 2025 UNLaM. Todos los derechos reservados. MIeL Materias Interactivas en L&iacute;nea &reg;</span>
+    <br />
+    <a class="link" target="_blank" href="https://miel.unlam.edu.ar/principal/legal/">Aviso legal</a>
+</footer>
+</main>
+</body>
+</html>

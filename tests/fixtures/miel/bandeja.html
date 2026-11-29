@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<body>
+<main class="w3-main w3-container">
+
+    <div class="w3-clear">
+        <h1 class="w3-left">Bandeja de Entrada</h1>
+        <div class="w3-right w3-mobile">
+            <span class="w3-margin-right">
+                P&aacute;gina 1 de 2            </span>
+            <a href="javascript:void(0);" id="botonMarcarMensajesLeidos" class="w3-btn w3-light-grey w3-section w3-mobile w3-hide">
+                <i class="material-icons w3-large w3-text-dark-gray" aria-hidden="true">drafts</i> Marcar todo como le&iacute;do
+            </a>
+            <a href="javascript:void(0);" id="botonFiltrar" class="w3-btn w3-light-grey w3-section w3-mobile">
+                <i class="material-icons w3-large" aria-hidden="true">search</i> Filtrar
+            </a>
+            <a href="https://miel.unlam.edu.ar/mensajeria/redactar/comision/990001"
+               class="w3-btn w3-theme w3-section w3-mobile">
+                <i class="material-icons w3-large" aria-hidden="true">mode_edit</i> Redactar
+            </a>
+        </div>
+    </div>
+
+            <table class="w3-table w3-bordered w3-hoverable tabla-mensajes">
+                <thead>
+                <tr>
+                    <th style="width: 100px;">Fecha</th>
+                    <th>Remitente</th>
+                    <th style="width: 35px;"></th>
+                    <th>Asunto</th>
+                    <th style="width: 100px;"></th>
+                    <th style="width: 100px;" class="w3-hide-small">Le&iacute;do</th>
+                </tr>
+                </thead>
+
+                <tr class="mensaje-leido">
+                    <td>01/05/2024</td>
+                    <td>Docente Uno</td>
+                    <td class="w3-right-align"><span title="Contiene archivo adjunto"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">attachment</i></span></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100025">
+                            Devolución</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100025"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100025"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">01/05/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>01/05/2024</td>
+                    <td>Alumno Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100024">
+                            RE: ej</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100024"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100024"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">01/05/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>01/05/2024</td>
+                    <td>Alumno Dos</td>
+                    <td class="w3-right-align"><span title="Contiene archivo adjunto"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">attachment</i></span></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100023">
+                            ej</a>
+                    </td>
+                    <td class="w3-right-align">
+                        <span title="Respondido"><i class="material-icons w3-text-purple icono-td" aria-hidden="true">reply</i></span>
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100023"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100023"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">01/05/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>29/04/2024</td>
+                    <td>Docente Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100022">
+                            Aviso de ejemplo N° 1 - Información general sobre la cursada y sus fechas.</a>
+                    </td>
+                    <td class="w3-right-align">
+                        <span title="Respondido"><i class="material-icons w3-text-purple icono-td" aria-hidden="true">reply</i></span>
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100022"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100022"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">29/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>23/04/2024</td>
+                    <td>Alumno Tres</td>
+                    <td class="w3-right-align"><span title="Contiene archivo adjunto"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">attachment</i></span></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100021">
+                            texto</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100021"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100021"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">23/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>23/04/2024</td>
+                    <td>Alumno Tres</td>
+                    <td class="w3-right-align"><span title="Contiene archivo adjunto"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">attachment</i></span></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100020">
+                            texto</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100020"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100020"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">23/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>23/04/2024</td>
+                    <td>Docente Dos</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100019">
+                            Ejemplo</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100019"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100019"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">23/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>20/04/2024</td>
+                    <td>Alumno Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100018">
+                            RE: ej</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100018"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100018"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">20/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>19/04/2024</td>
+                    <td>Alumno Dos</td>
+                    <td class="w3-right-align"><span title="Contiene archivo adjunto"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">attachment</i></span></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100017">
+                            ej</a>
+                    </td>
+                    <td class="w3-right-align">
+                        <span title="Respondido"><i class="material-icons w3-text-purple icono-td" aria-hidden="true">reply</i></span>
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100017"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100017"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">20/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>10/04/2024</td>
+                    <td>Docente Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100016">
+                            Salón asignado para la actividad de ejemplo</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100016"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100016"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">15/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>10/04/2024</td>
+                    <td>Docente Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100015">
+                            Aviso de ejemplo N° 2 - Actividad grupal número 1 - Descripción de la consigna</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100015"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100015"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">15/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>08/04/2024</td>
+                    <td>Docente Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100014">
+                            Aviso de ejemplo N.º 3 – Puntos a considerar en la próxima actividad de ejemplo.</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100014"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100014"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">20/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>08/04/2024</td>
+                    <td>Docente Dos</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100013">
+                            Título uno.</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100013"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100013"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">20/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>08/04/2024</td>
+                    <td>Docente Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100012">
+                            Publicación de actividades de ejemplo.</a>
+                    </td>
+                    <td class="w3-right-align">
+                        <span title="Respondido"><i class="material-icons w3-text-purple icono-td" aria-hidden="true">reply</i></span>
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100012"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100012"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">15/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>29/03/2024</td>
+                    <td>Docente Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100011">
+                            Aviso de ejemplo N° 2 - Actividad grupal número 1 - Descripción de la consigna</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100011"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100011"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">02/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>29/03/2024</td>
+                    <td>Docente Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100010">
+                            Aviso de ejemplo 4 - Nuevas actividades para revisar.</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100010"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100010"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">30/03/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>29/03/2024</td>
+                    <td>Docente Dos</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100009">
+                            Título dos.</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100009"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100009"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">02/04/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>20/03/2024</td>
+                    <td>Docente Dos</td>
+                    <td class="w3-right-align"><span title="Contiene archivo adjunto"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">attachment</i></span></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100008">
+                            Exposición 1</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100008"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100008"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">25/03/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>12/03/2024</td>
+                    <td>Docente Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100007">
+                            RE: CONSULTA DE EJEMPLO SOBRE INFORMACIÓN 00</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100007"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100007"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">18/03/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>09/03/2024</td>
+                    <td>Docente Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100006">
+                            Aviso de ejemplo 4 - Nuevas actividades para revisar.</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100006"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100006"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">12/03/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>08/03/2024</td>
+                    <td>Docente Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100005">
+                            Aviso de ejemplo 4 - Nuevas actividades para revisar.</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100005"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100005"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">08/03/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>04/03/2024</td>
+                    <td>Alumno Uno</td>
+                    <td class="w3-right-align"><span title="Contiene archivo adjunto"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">attachment</i></span></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100004">
+                            RE: ej</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100004"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100004"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">08/03/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>04/03/2024</td>
+                    <td>Alumno Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100003">
+                            RE: ej</a>
+                    </td>
+                    <td class="w3-right-align">
+
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100003"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100003"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">04/03/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>04/03/2024</td>
+                    <td>Alumno Uno</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100002">
+                            RE: ej</a>
+                    </td>
+                    <td class="w3-right-align">
+                        <span title="Respondido"><i class="material-icons w3-text-purple icono-td" aria-hidden="true">reply</i></span>
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100002"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100002"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">04/03/2024</span>
+                    </td>
+                </tr>
+
+                <tr class="mensaje-leido">
+                    <td>04/03/2024</td>
+                    <td>Alumno Dos</td>
+                    <td class="w3-right-align"></td>
+                    <td>
+                        <a class="verMensaje" href="https://miel.unlam.edu.ar/mensajeria/verEntrada/comision/990001/pag/1/from/entrada/id/99100001">
+                            ej</a>
+                    </td>
+                    <td class="w3-right-align">
+                        <span title="Respondido"><i class="material-icons w3-text-purple icono-td" aria-hidden="true">reply</i></span>
+                        <a href="javascript:void(0);" class="botonFavorito"
+                           data-id="99100001"
+                           data-estado="0"><span title="Guardar en favoritos"><i class="material-icons w3-text-gray icono-td iconoFavorito " aria-hidden="true">star_border</i></span></a>
+                        <a href="javascript:void(0);" class="botonLeido"
+                           data-id="99100001"
+                           data-practica="0"
+                           data-estado="1"><span title="Marcar como no le&iacute;do"><i class="material-icons w3-text-gray icono-td" aria-hidden="true">drafts</i></span></a>
+                    </td>
+                     <td class="w3-hide-small">
+                        <span class="">04/03/2024</span>
+                    </td>
+                </tr>
+            </table>
+            <div class="w3-center w3-margin-top">
+                <ul class="w3-pagination w3-small"><li><a href="javascript:void(0);" class="w3-padding-4 w3-theme">1</a></li> <li><a href="https://miel.unlam.edu.ar/mensajeria/entrada/comision/990001/pag/2" class="w3-padding-4">2</a></li> <li><a href="https://miel.unlam.edu.ar/mensajeria/entrada/comision/990001/pag/2" class="w3-padding-4">Siguiente &raquo;</a></li> </ul>
+            </div>
+
+</main>
+</body>
+</html>
